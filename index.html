@@ -1,0 +1,385 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#eef5fa">
+  <meta name="description" content="Есть идея: покататься на коньках, поболтать и зайти за какао. Как тебе план?">
+  <meta property="og:title" content="Пойдём на каток?">
+  <meta property="og:description" content="Коньки, какао и немного неловких пируэтов. Как тебе план?">
+  <meta property="og:type" content="website">
+  <title>Пойдём на каток?</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%23d6e8f3'/%3E%3Cpath d='M32 12v40M15 22l34 20M15 42l34-20M26 16l6 6 6-6M26 48l6-6 6 6' fill='none' stroke='%234d728b' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+  <style>
+    :root { color-scheme: light; --ink: #263b50; --muted: #617589; --accent: #bdd7e8; --paper: #eef5fa; --line: #cedce7; }
+    * { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+    html { min-width: 320px; background: var(--paper); }
+    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif; color: var(--ink); -webkit-font-smoothing: antialiased; }
+    button { font: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+    button:focus-visible, summary:focus-visible { outline: 3px solid #5b7e99; outline-offset: 6px; }
+    button:disabled { cursor: default; }
+    .page { min-height: 100svh; overflow: hidden; position: relative; background: radial-gradient(ellipse at 79% 40%, #ffffffc9 0, transparent 45%), radial-gradient(ellipse at 10% 95%, #dfeef7b8 0, transparent 48%); }
+    .wrap { width: min(1120px, calc(100% - 96px)); margin: 0 auto; position: relative; z-index: 2; }
+    .topbar { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 34px 0 25px; border-bottom: 1px solid var(--line); font-size: 14px; }
+    .brand { display: inline-flex; align-items: center; gap: 11px; font-weight: 600; letter-spacing: .01em; }
+    .brand svg { width: 23px; height: 23px; }
+    .top-note { color: var(--muted); font-family: Georgia, "Times New Roman", serif; font-style: italic; font-size: 17px; white-space: nowrap; }
+    main { min-height: min(690px, calc(100svh - 178px)); display: grid; grid-template-columns: 1fr 1fr; align-items: center; column-gap: 22px; padding: 55px 0 44px; }
+    .copy { position: relative; z-index: 3; }
+    .eyebrow { display: flex; align-items: center; gap: 10px; margin: 0 0 22px; font-size: 13px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: #5c768d; }
+    .eyebrow::before { content: ""; width: 25px; height: 1px; background: #8da5b9; }
+    h1 { margin: 0; font-family: Georgia, "Times New Roman", serif; font-size: clamp(64px, 6.3vw, 84px); line-height: 1.04; font-weight: 400; letter-spacing: -.055em; }
+    h1 em { display: block; font-weight: 400; color: #4d728b; }
+    .intro { max-width: 360px; margin: 25px 0 0; font-size: 17px; line-height: 1.8; color: var(--muted); }
+    .actions { display: flex; gap: 13px; align-items: center; margin: 30px 0 0; min-height: 57px; }
+    .button { min-height: 55px; border-radius: 100px; border: 0; padding: 15px 28px; font-size: 16px; font-weight: 600; transition: background .2s, box-shadow .2s, transform .2s; }
+    .yes { background: var(--accent); color: #2b4d64; box-shadow: 0 5px 0 #a3c3d9, 0 10px 25px #678da612; }
+    .yes:hover { background: #cce1ee; transform: translateY(-2px); box-shadow: 0 7px 0 #a3c3d9, 0 12px 25px #678da620; }
+    .yes:active { transform: translateY(3px); box-shadow: 0 2px 0 #a3c3d9; }
+    .no-slot { display: block; width: 104px; height: 55px; flex: 0 0 104px; }
+    .no { min-width: 104px; background: #ffffff70; border: 1px solid #ccdbe5; color: #63778a; font-weight: 400; touch-action: none; }
+    .no.escaped { position: fixed; z-index: 20; margin: 0; transition: left .2s ease-out, top .2s ease-out, transform .2s; }
+    .no:focus-visible { transition: none; }
+    .hint { margin: 19px 0 0; color: #748493; font-size: 13px; min-height: 34px; line-height: 1.6; }
+    .hint span { color: #718fa6; }
+    .scene { position: relative; width: 100%; min-width: 0; user-select: none; }
+    .scene-art { width: 113%; max-width: 615px; margin-left: -6%; display: block; overflow: visible; }
+    .bubble { position: absolute; left: 48%; top: 6%; background: #fffc; border: 1px solid #dae4ec; box-shadow: 0 8px 25px #314b6510; padding: 13px 18px; border-radius: 17px 17px 17px 3px; color: #63778a; font-size: 14px; transform: rotate(6deg); white-space: nowrap; animation: bubble-bob 5s ease-in-out infinite; }
+    .scene-caption { position: absolute; bottom: 0; left: 50%; transform: translateX(-50%) rotate(-5deg); white-space: nowrap; color: #8193a2; font-family: Georgia, "Times New Roman", serif; font-style: italic; font-size: 17px; }
+    .cat-glide { animation: glide 5s ease-in-out infinite; transform-origin: 300px 365px; }
+    .cat-bob { animation: cat-bob 2.5s ease-in-out infinite; transform-origin: 300px 365px; }
+    .tail { transform-origin: 371px 287px; animation: tail-wag 3s ease-in-out infinite; }
+    .scarf-end { transform-origin: 348px 249px; animation: scarf-wave 2.5s ease-in-out infinite; }
+    .eyes { transform-origin: 300px 203px; animation: blink 5.5s infinite; }
+    .snow-drift { animation: float-snow 3.7s ease-in-out infinite; transform-origin: center; }
+    .snow-two { animation-delay: -1.6s; }
+    .twinkle { animation: twinkle 3s ease-in-out infinite; }
+    .twinkle-two { animation-delay: -1.3s; }
+    .skate-trail { stroke-dasharray: 160; animation: trail 5s ease-in-out infinite; }
+    .little-plan { display: flex; align-items: center; gap: 35px; margin-top: 30px; padding-top: 22px; border-top: 1px solid var(--line); }
+    .plan-item { display: flex; align-items: center; gap: 8px; color: #687f92; font-size: 13px; white-space: nowrap; }
+    .plan-item svg { width: 19px; height: 19px; flex-shrink: 0; color: #8e9faf; }
+    footer { display: flex; justify-content: space-between; gap: 24px; align-items: center; border-top: 1px solid var(--line); padding: 23px 0 26px; color: #7b8e9d; font-size: 13px; line-height: 1.6; }
+    .footer-note { color: #718fa6; white-space: nowrap; }
+    .snow { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+    .snowflake { position: absolute; top: -20px; left: var(--x); width: var(--size); height: var(--size); background: #fff; border-radius: 50%; opacity: .8; animation: snowfall var(--duration) linear infinite; animation-delay: var(--delay); }
+    .success .scene-art .snow-drift { animation-duration: 2s; }
+    .success .cat-bob { animation: happy-hop .8s ease-in-out 3; }
+    .success .bubble { color: #4d728b; }
+    .success h1 { font-size: clamp(55px, 5.4vw, 74px); }
+    .success .intro { max-width: 390px; }
+    .success .little-plan { margin-top: 20px; }
+    .text-button { background: transparent; border: 0; color: var(--muted); font-size: 13px; text-decoration: underline; text-underline-offset: 4px; padding: 12px 0; }
+    .response-status { font-size: 14px; color: #687f92; line-height: 1.5; margin: 17px 0 0; min-height: 42px; max-width: 370px; }
+    .manual-copy { display: block; width: 100%; max-width: 370px; border: 1px solid #b9ccdc; border-radius: 10px; background: #fff9; padding: 12px; color: var(--ink); font: inherit; font-size: 16px; line-height: 1.5; resize: vertical; margin-top: 14px; }
+    .celebration { position: fixed; inset: 0; z-index: 30; pointer-events: none; overflow: hidden; }
+    .confetti { position: absolute; top: -35px; left: var(--x); font-size: var(--size); color: var(--color); animation: confetti-fall var(--duration) var(--delay) cubic-bezier(.15,.4,.65,1) both; }
+    noscript p { padding: 18px; text-align: center; background: #e0eef7; color: #2b4d64; }
+    @keyframes glide { 0%,100% { transform: translateX(-12px) rotate(-3deg); } 50% { transform: translateX(15px) rotate(3deg); } }
+    @keyframes cat-bob { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
+    @keyframes tail-wag { 0%,100% { transform: rotate(-5deg); } 50% { transform: rotate(7deg); } }
+    @keyframes scarf-wave { 0%,100% { transform: rotate(-5deg); } 50% { transform: rotate(9deg); } }
+    @keyframes blink { 0%,43%,47%,100% { transform: scaleY(1); } 45% { transform: scaleY(.08); } }
+    @keyframes float-snow { 0%,100% { transform: translateY(0) rotate(-5deg); } 50% { transform: translateY(-12px) rotate(4deg); } }
+    @keyframes bubble-bob { 0%,100% { transform: rotate(6deg) translateY(0); } 50% { transform: rotate(3deg) translateY(-6px); } }
+    @keyframes twinkle { 0%,100% { opacity: .45; } 50% { opacity: 1; } }
+    @keyframes trail { 0%,100% { stroke-dashoffset: 50; opacity: .5; } 50% { stroke-dashoffset: 0; opacity: .9; } }
+    @keyframes snowfall { to { transform: translate(55px, 105vh); } }
+    @keyframes happy-hop { 0%,100% { transform: translateY(0) rotate(0); } 50% { transform: translateY(-24px) rotate(-5deg); } }
+    @keyframes confetti-fall { from { transform: translateY(-20px) rotate(0); opacity: 1; } to { transform: translate(var(--drift), 110vh) rotate(var(--spin)); opacity: 0; } }
+    @media (min-width: 1500px) { main { min-height: calc(100svh - 176px); max-height: 900px; } }
+    @media (max-width: 1000px) { .wrap { width: calc(100% - 64px); } .little-plan { gap: 19px; } h1 { font-size: 66px; } .bubble { left: 40%; font-size: 13px; padding: 12px 14px; } }
+    @media (max-width: 760px) {
+      .wrap { width: min(520px, calc(100% - 40px)); }
+      .topbar { padding: 24px 0 20px; font-size: 13px; }
+      .top-note { font-size: 15px; }
+      main { min-height: auto; grid-template-columns: 1fr; gap: 0; padding: 33px 0 25px; }
+      .copy { display: contents; }
+      .invitation, .accepted { display: contents; }
+      .eyebrow { justify-content: center; margin-bottom: 15px; font-size: 12px; letter-spacing: .12em; grid-row: 1; }
+      h1, .success h1 { text-align: center; font-size: clamp(47px, 12.5vw, 67px); line-height: 1.08; grid-row: 2; }
+      h1 em { display: inline; }
+      .intro { text-align: center; font-size: 16px; line-height: 1.65; max-width: 330px; margin: 18px auto 0; grid-row: 3; }
+      .scene { grid-row: 4; width: min(380px, 100%); margin: 0 auto; }
+      .scene-art { width: 100%; margin: 0; }
+      .bubble { top: 3%; left: 47%; font-size: 12px; padding: 10px 12px; }
+      .scene-caption { bottom: 3%; font-size: 15px; }
+      .actions { grid-row: 5; justify-content: center; margin-top: 15px; }
+      .hint { grid-row: 6; text-align: center; margin: 16px auto 0; max-width: 300px; min-height: 24px; }
+      .little-plan, .success .little-plan { grid-row: 9; gap: 17px; justify-content: center; margin-top: 28px; padding-top: 20px; }
+      .plan-item { font-size: 12px; gap: 5px; }
+      .plan-item svg { width: 16px; height: 16px; }
+      footer { font-size: 12px; justify-content: center; padding: 20px 0 22px; text-align: center; }
+      .footer-note { display: none; }
+      .response-status { grid-row: 6; text-align: center; margin: 17px auto 0; }
+      .text-button { grid-row: 8; justify-self: center; margin-top: 4px; }
+      .manual-copy { grid-row: 7; margin: 0 auto 10px; }
+    }
+    @media (max-width: 360px) { .wrap { width: calc(100% - 30px); } .brand { gap: 6px; } .top-note { font-size: 14px; } .little-plan { gap: 12px; } .plan-item { font-size: 11px; } .bubble { left: 42%; } }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+      .snow, .celebration { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page" id="page">
+    <div class="snow" id="snow" aria-hidden="true"></div>
+    <div class="wrap">
+      <header class="topbar">
+        <div class="brand">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" aria-hidden="true"><path d="M12 2v20M3.34 7l17.32 10M3.34 17 20.66 7M9 4l3 3 3-3M9 20l3-3 3 3M4 10l4-1-1-4M17 19l-1-4 4-1M4 14l4 1-1 4M17 5l-1 4 4 1"/></svg>
+          маленькое приглашение
+        </div>
+        <div class="top-note">коньки и какао</div>
+      </header>
+
+      <main>
+        <div class="copy">
+          <div class="invitation" id="invitation">
+            <p class="eyebrow">есть один зимний план</p>
+            <h1>Пойдём<br class="desktop-break"> <em>на каток?</em></h1>
+            <p class="intro">Немного покататься, поболтать<br>и проверить, кто лучше держит баланс.<br>А после можно зайти за какао.</p>
+            <div class="actions">
+              <button class="button yes" id="yes" type="button">Да, пойдём!</button>
+              <span class="no-slot"><button class="button no" id="no" type="button" aria-describedby="hint">Нет</button></span>
+            </div>
+            <p class="hint" id="hint" aria-live="polite">Кажется, кнопка «Нет» немного стесняется <span>☺</span></p>
+          </div>
+
+          <div class="accepted" id="accepted" hidden>
+            <p class="eyebrow">отлично, договорились</p>
+            <h1 id="success-title" tabindex="-1">Ура, идём<br> <em>на каток!</em></h1>
+            <p class="intro">Тогда осталось выбрать каток<br>и удобное время. Спишемся<br>и всё решим!</p>
+            <div class="actions"><button class="button yes" id="copy-answer" type="button">Скопировать ответ</button></div>
+            <p class="response-status" id="response-status" role="status">Отправь ответ в переписке,<br>чтобы договориться о времени.</p>
+            <textarea class="manual-copy" id="manual-copy" aria-label="Ответ для отправки" rows="3" readonly hidden></textarea>
+            <button class="text-button" id="again" type="button">Ещё раз посмотреть приглашение</button>
+          </div>
+
+          <div class="little-plan" aria-label="Наш план">
+            <span class="plan-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h6v8l5 2v4H5v-4l2-2ZM4 21h14q3 0 3-3M8 17v4m7-4v4M9 6h4M9 9h4"/></svg>немного льда</span>
+            <span class="plan-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 14q4 5 8 0M8 9h.01M16 9h.01"/></svg>много смеха</span>
+            <span class="plan-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h13v8a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4ZM17 10h2a3 3 0 0 1 0 6h-2M7 5V2M12 5V2"/></svg>какао после</span>
+          </div>
+        </div>
+
+        <div class="scene">
+          <svg class="scene-art" viewBox="0 0 600 480" role="img" aria-labelledby="cat-title cat-desc">
+            <title id="cat-title">Котик уже готов идти на каток</title>
+            <desc id="cat-desc">Пушистый белый котик в голубом шарфе катается на коньках, моргает и машет хвостом. Вокруг него кружатся снежинки.</desc>
+            <defs>
+              <linearGradient id="ice" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#e6f2f9"/><stop offset="1" stop-color="#d4e7f3"/></linearGradient>
+              <linearGradient id="fur" x1="0" y1="0" x2=".8" y2="1"><stop stop-color="#fffefa"/><stop offset="1" stop-color="#f5f1ee"/></linearGradient>
+              <linearGradient id="scarf" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#b7d2e3"/><stop offset="1" stop-color="#8eafc5"/></linearGradient>
+              <radialGradient id="halo"><stop stop-color="#fff"/><stop offset="1" stop-color="#e5eff700"/></radialGradient>
+            </defs>
+            <circle cx="308" cy="228" r="205" fill="url(#halo)"/>
+            <circle cx="309" cy="225" r="162" fill="none" stroke="#dce7ef" stroke-dasharray="2 9"/>
+            <path d="M115 348q-23-15-40 0M472 331q25-17 46-2" fill="none" stroke="#c1d6e5" stroke-width="2" stroke-linecap="round"/>
+            <ellipse cx="299" cy="381" rx="225" ry="49" fill="url(#ice)"/>
+            <ellipse cx="299" cy="375" rx="225" ry="43" fill="#f4faff" stroke="#c4dce9" stroke-width="1.5"/>
+            <path d="M118 371q61-29 138-17M339 401q79 0 127-24" fill="none" stroke="#d6e7f1" stroke-width="3" stroke-linecap="round"/>
+            <path class="skate-trail" d="M165 387q50 12 100-2m23 14q50 1 80-14" fill="none" stroke="#b6cfdf" stroke-width="2" stroke-linecap="round"/>
+            <ellipse cx="301" cy="373" rx="82" ry="10" fill="#9cb9ce" opacity=".18"/>
+
+            <g class="twinkle" stroke="#b3c9d9" stroke-width="2" stroke-linecap="round"><path d="M122 190v18m-9-9h18M449 271v14m-7-7h14"/></g>
+            <g class="twinkle twinkle-two" fill="#afc7d8"><circle cx="172" cy="112" r="3"/><circle cx="448" cy="179" r="3"/><circle cx="102" cy="292" r="2.5"/><path d="m421 104 3 7 7 3-7 3-3 7-3-7-7-3 7-3Z"/></g>
+            <g class="snow-drift" fill="none" stroke="#9ebfd5" stroke-width="2.5" stroke-linecap="round"><path d="M161 206v36m-16-27 32 18m-32 0 32-18m-22-5 6 6 6-6m-12 28 6-6 6 6"/></g>
+            <g class="snow-drift snow-two" fill="none" stroke="#aac6d9" stroke-width="2" stroke-linecap="round"><path d="M431 188v26m-11-20 22 14m-22 0 22-14m-15-2 4 4 4-4m-8 18 4-4 4 4"/></g>
+
+            <g class="cat-glide">
+              <g class="cat-bob" stroke="#647581" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+                <path class="tail" d="M363 298c35 5 54-8 52-30-1-13-13-18-20-10-5 5-1 11-3 15-3 6-15 3-26-1" fill="url(#fur)"/>
+                <path d="M265 318l-4 27 29 1 6-29M325 315l6 29 27-7-9-30" fill="url(#fur)"/>
+                <g fill="#c9dce9"><path d="m258 337 27 1 3 17c-13 3-36 4-42-1-4-5 1-12 12-12Z"/><path d="m331 332 25-7 7 15c14-1 22 3 19 9-9 8-34 11-47 7Z"/></g>
+                <g stroke="#8d9eac" fill="none"><path d="M253 358v10m28-11v9m-42 1c16 6 39 4 52-2M343 358l2 8m27-12 3 7m-37 7c20 0 38-5 48-12"/><path d="m260 344 12 1m-12 5 13 1m69-9 11-3m-8 9 12-3" stroke="#f7fbff" stroke-width="2"/></g>
+                <path d="M264 233c-16 16-25 43-19 64 5 20 23 32 55 33 34 1 63-10 68-32 5-20-6-49-23-64Z" fill="url(#fur)"/>
+                <ellipse cx="307" cy="289" rx="30" ry="29" fill="#fffcf9" stroke="none"/>
+                <path d="M257 253c-12-1-29 7-38 1-9-6-17-4-18 3-2 13 18 25 36 21" fill="url(#fur)"/>
+                <path class="scarf-end" d="M345 241c17 13 37 18 57 14l-7 27c-23 1-42-10-58-24Z" fill="url(#scarf)"/>
+                <path d="M256 235c23 12 62 14 88-2l8 18c-23 17-69 20-99 4Z" fill="url(#scarf)"/>
+                <path d="M329 250c4 18 4 29 0 41l-19-3c6-16 7-27 4-37Z" fill="#a1c1d6"/>
+                <path d="m312 284 18 3m-18-10 19 3" stroke="#d1e3ee" stroke-width="3"/>
+                <path d="M227 175c-4-16-8-47 0-61 3-6 27 7 41 21 20-7 44-7 65 1 14-14 37-24 41-18 7 11 1 43-2 58 9 12 12 28 8 41-6 25-38 36-77 36-44 0-76-12-81-35-3-15-1-29 5-43Z" fill="url(#fur)"/>
+                <path d="m233 126 6 35 20-17c-10-10-19-16-26-18ZM363 129l-24 16 20 16Z" fill="#ecc2ce" stroke="none"/>
+                <path d="m286 136 4 15m11-16 1 12m12-11-3 14" stroke="#ddd5d1" stroke-width="4"/>
+                <ellipse cx="251" cy="216" rx="13" ry="7" fill="#efbecb" opacity=".8" stroke="none"/>
+                <ellipse cx="347" cy="216" rx="13" ry="7" fill="#efbecb" opacity=".8" stroke="none"/>
+                <g class="eyes" fill="#3b4b57" stroke="none"><ellipse cx="272" cy="202" rx="5.4" ry="7"/><ellipse cx="328" cy="202" rx="5.4" ry="7"/><circle cx="274" cy="200" r="1.7" fill="white"/><circle cx="330" cy="200" r="1.7" fill="white"/></g>
+                <path d="M295 212q5-4 10 0l-5 5Z" fill="#bf8196" stroke="none"/>
+                <path d="M300 216v5m0 0c-4 6-9 3-10 1m10-1c4 6 9 3 10 1" stroke="#7c6d72" stroke-width="1.8" fill="none"/>
+                <g stroke="#acaaa9" stroke-width="1.6"><path d="m244 203-18-4m17 12-21 1m22 7-17 6M355 203l17-4m-16 12 20 1m-20 7 17 6"/></g>
+                <path d="M353 262c13-5 21-20 16-29-3-5-10-5-13 1-2 5-6 8-12 10" fill="url(#fur)"/>
+              </g>
+            </g>
+            <g fill="white"><circle cx="183" cy="313" r="4"/><circle cx="405" cy="340" r="3"/><circle cx="478" cy="363" r="3"/></g>
+          </svg>
+          <div class="bubble" id="bubble" aria-hidden="true">Я уже надел коньки!</div>
+          <div class="scene-caption" id="scene-caption" aria-hidden="true">главное — держать равновесие</div>
+        </div>
+      </main>
+
+      <footer><span>P. S. Умение красиво тормозить необязательно.</span><span class="footer-note">главное — не забыть варежки</span></footer>
+    </div>
+  </div>
+  <div class="celebration" id="celebration" aria-hidden="true"></div>
+  <noscript><p>Котик зовёт тебя на каток! Для игры с кнопками включи JavaScript. Если согласна, просто напиши мне.</p></noscript>
+  <script>
+    (() => {
+      'use strict';
+      const $ = (id) => document.getElementById(id);
+      const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+      const no = $('no');
+      const answer = 'Да, пойдём на каток! Когда и куда идём?';
+      let dodges = 0;
+      let lastDodge = -Infinity;
+      let accepted = false;
+      let confettiTimer;
+      let copyAttempt = 0;
+      const hints = [
+        'Ой, укатилась. На льду бывает ☺',
+        'У этой кнопки, кажется, свои планы…',
+        'Котик делает вид, что ничего не заметил ☺',
+        'Поймать кнопку сложнее, чем устоять на коньках.',
+        'Она просто очень любит кататься ☺',
+        'Ладно, ещё один маленький пируэт…'
+      ];
+
+      function snow() {
+        $('snow').replaceChildren();
+        if (motion.matches) return;
+        for (let i = 0; i < 24; i++) {
+          const flake = document.createElement('i');
+          flake.className = 'snowflake';
+          flake.style.cssText = `--x:${Math.random() * 100}%;--size:${3 + Math.random() * 4}px;--duration:${12 + Math.random() * 15}s;--delay:-${Math.random() * 27}s`;
+          $('snow').append(flake);
+        }
+      }
+
+      function dodge(event) {
+        if (accepted) return;
+        if (event?.cancelable) event.preventDefault();
+        const now = performance.now();
+        if (now - lastDodge < 160) return;
+        lastDodge = now;
+        dodges++;
+        const rect = no.getBoundingClientRect();
+        const yesRect = $('yes').getBoundingClientRect();
+        const viewport = window.visualViewport;
+        const width = viewport?.width || window.innerWidth;
+        const height = viewport?.height || window.innerHeight;
+        const offsetX = viewport?.offsetLeft || 0;
+        const offsetY = viewport?.offsetTop || 0;
+        const margin = 16;
+        const leftMin = offsetX + margin;
+        const topMin = offsetY + margin;
+        const leftMax = Math.max(leftMin, offsetX + width - rect.width - margin);
+        const topMax = Math.max(topMin, offsetY + height - rect.height - margin);
+        const pointerX = event?.clientX ?? rect.left + rect.width / 2;
+        const pointerY = event?.clientY ?? rect.top + rect.height / 2;
+        const candidates = [];
+        for (let i = 0; i < 40; i++) {
+          const x = leftMin + Math.random() * (leftMax - leftMin);
+          const y = topMin + Math.random() * (topMax - topMin);
+          const blocksYes = x < yesRect.right + 22 && x + rect.width > yesRect.left - 22 && y < yesRect.bottom + 22 && y + rect.height > yesRect.top - 22;
+          const distance = Math.hypot(x + rect.width / 2 - pointerX, y + rect.height / 2 - pointerY);
+          if (!blocksYes) candidates.push({ x, y, distance });
+        }
+        candidates.sort((a, b) => b.distance - a.distance);
+        const target = candidates[0];
+        if (target) {
+          no.classList.add('escaped');
+          no.style.left = `${target.x}px`;
+          no.style.top = `${target.y}px`;
+          no.style.transform = `rotate(${dodges % 2 ? 7 : -7}deg)`;
+        }
+        $('hint').textContent = hints[(dodges - 1) % hints.length];
+        $('bubble').textContent = dodges > 2 ? 'Это не я, это лёд…' : 'Упс! Скользко ☺';
+      }
+
+      function confetti() {
+        clearTimeout(confettiTimer);
+        $('celebration').replaceChildren();
+        if (motion.matches) return;
+        const colors = ['#83a9c4', '#96bbd4', '#a9bdce', '#e3b773', '#a9c9c9'];
+        for (let i = 0; i < 65; i++) {
+          const piece = document.createElement('span');
+          piece.className = 'confetti';
+          piece.textContent = i % 3 === 0 ? '❄' : i % 3 === 1 ? '✦' : '•';
+          piece.style.cssText = `--x:${Math.random() * 100}%;--size:${12 + Math.random() * 15}px;--color:${colors[i % colors.length]};--duration:${3 + Math.random() * 2}s;--delay:${Math.random() * .8}s;--drift:${Math.random() * 180 - 90}px;--spin:${Math.random() * 600 - 300}deg`;
+          $('celebration').append(piece);
+        }
+        confettiTimer = setTimeout(() => $('celebration').replaceChildren(), 6000);
+      }
+
+      function resetNo() {
+        no.classList.remove('escaped');
+        no.removeAttribute('style');
+      }
+
+      no.addEventListener('pointerenter', (event) => { if (event.pointerType === 'mouse' && !motion.matches) dodge(event); });
+      no.addEventListener('pointerdown', dodge);
+      no.addEventListener('click', dodge);
+      window.addEventListener('resize', resetNo);
+      window.addEventListener('scroll', resetNo, { passive: true });
+      window.visualViewport?.addEventListener('resize', resetNo);
+
+      $('yes').addEventListener('click', () => {
+        accepted = true;
+        resetNo();
+        $('invitation').hidden = true;
+        $('accepted').hidden = false;
+        $('page').classList.add('success');
+        $('bubble').textContent = 'Отлично, погнали!';
+        $('scene-caption').textContent = 'котик одобряет этот план';
+        $('success-title').focus({ preventScroll: true });
+        confetti();
+      });
+
+      $('copy-answer').addEventListener('click', async () => {
+        const attempt = ++copyAttempt;
+        try {
+          if (!navigator.clipboard?.writeText) throw new Error('Clipboard unavailable');
+          await navigator.clipboard.writeText(answer);
+          if (attempt !== copyAttempt || !accepted) return;
+          $('copy-answer').textContent = 'Ответ скопирован';
+          $('response-status').textContent = 'Теперь вставь его в нашу переписку. Котик уже ждёт!';
+          $('manual-copy').hidden = true;
+        } catch {
+          if (attempt !== copyAttempt || !accepted) return;
+          $('copy-answer').textContent = 'Скопировать ответ';
+          $('manual-copy').value = answer;
+          $('manual-copy').hidden = false;
+          $('manual-copy').focus();
+          $('manual-copy').select();
+          $('response-status').textContent = 'Скопируй текст ниже и отправь мне в переписке.';
+        }
+      });
+
+      $('again').addEventListener('click', () => {
+        accepted = false;
+        copyAttempt++;
+        dodges = 0;
+        lastDodge = -Infinity;
+        resetNo();
+        clearTimeout(confettiTimer);
+        $('celebration').replaceChildren();
+        $('accepted').hidden = true;
+        $('invitation').hidden = false;
+        $('page').classList.remove('success');
+        $('hint').textContent = 'Кажется, кнопка «Нет» немного стесняется ☺';
+        $('bubble').textContent = 'Я уже надел коньки!';
+        $('scene-caption').textContent = 'главное — держать равновесие';
+        $('copy-answer').textContent = 'Скопировать ответ';
+        $('response-status').textContent = 'Отправь ответ в переписке, чтобы договориться о времени.';
+        $('manual-copy').hidden = true;
+        $('yes').focus({ preventScroll: true });
+      });
+      motion.addEventListener('change', () => { snow(); resetNo(); $('celebration').replaceChildren(); });
+      snow();
+    })();
+  </script>
+</body>
+</html>
