@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Тебе посылка из моего города ♡</title>
+<meta name="description" content="Один маленький поезд. Очень важный груз. И кое-что, что я хочу тебе сказать.">
+<meta name="theme-color" content="#101c3c">
+<style>
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% 25%,#304974 0%,#14274b 50%,#0b1532 100%);min-height:100vh;min-height:100svh;display:grid;place-items:center;color:#fff4df;text-align:center;font:17px/1.5 system-ui,sans-serif}
+main{width:min(100%,660px);padding:24px 18px 30px}
+header{display:flex;align-items:center;justify-content:center;gap:14px;color:#ffda99;text-transform:uppercase;letter-spacing:.18em;font-size:12px;font-weight:650}header:before,header:after{content:'✦';font-size:17px}
+h1{font:normal clamp(34px,6.6vw,51px)/1.08 Georgia,serif;letter-spacing:-.03em;margin:19px auto 13px;text-wrap:balance}p{margin:0 auto 15px;max-width:455px;color:#e0e9fa;text-wrap:balance}figure{position:relative;margin:22px auto 16px;box-shadow:0 12px 40px #040e2355;border-radius:28px;overflow:hidden;border:1px solid #ffefd960;background:#293f66}svg{display:block;width:100%}button{font:650 17px system-ui;cursor:pointer;border:none;background:#ffc6b3;color:#4d2335;min-height:52px;padding:14px 28px;border-radius:50px;box-shadow:0 4px #cd7979;transition:transform .2s}button:hover{transform:translateY(-2px)}button:active{transform:translateY(2px)}button:focus-visible{outline:3px solid white;outline-offset:6px}#buttons{display:grid;gap:10px;justify-items:center;margin-top:22px}button+button,.quiet{background:none;color:#dae6fa;font-size:15px;box-shadow:none;padding:9px 16px;min-height:44px;text-decoration:underline;text-underline-offset:4px}
+#track{display:flex;align-items:center;gap:11px;font-size:14px;color:#e3eaf9;margin:0 6px}#track div{flex:1;background:#ffffff30;height:3px;border-radius:5px;position:relative}#bar{display:block;width:0;height:100%;background:#ffcf94}#bar:after{content:'♥';position:relative;display:block;float:right;transform:translate(50%,-46%);color:#ffb7ab;font-size:20px}.ride #bar{animation:to 7s linear forwards}.arrived #bar{width:100%}@keyframes to{to{width:100%}}
+#train,.treeLine,#town,.mountains,.ties{transform-box:view-box}.ride .treeLine{animation:pan 3.5s linear 2}.ride .mountains{animation:pan 7s linear}.ride .ties{animation:pan 1.75s linear 4}@keyframes pan{to{transform:translateX(-640px)}}.ride #town{animation:town 7s both}@keyframes town{0%{transform:none}30%{transform:translateX(-640px)}70%{transform:translateX(-640px)}100%{transform:translateX(-1280px)}}.arrived #town{transform:translateX(-1280px)}
+.ride #train{animation:chug .3s ease-in-out infinite alternate}.ride .wheel{transform-origin:center;transform-box:fill-box;animation:spin .45s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}@keyframes chug{to{transform:translateY(-2px)}}
+.puff{animation:steam 3s ease-out infinite;transform-box:fill-box;transform-origin:center}.p2{animation-delay:-1s}.p3{animation-delay:-2s}@keyframes steam{0%{opacity:0}20%{opacity:.7}100%{transform:translate(-98px,-91px) scale(2.6);opacity:0}}
+.flake{animation:snow linear infinite}@keyframes snow{from{transform:translateY(-10px)}to{transform:translate(-25px,410px)}}.blink{transform-origin:center;transform-box:fill-box;animation:blink 4s infinite}@keyframes blink{47%,53%{transform:scaleY(1)}50%{transform:scaleY(.08)}}.twinkle{animation:shine 1.7s ease-in-out infinite alternate}@keyframes shine{to{opacity:.3}}
+#gift{transform-box:fill-box;transform-origin:bottom center}.arrived #gift{animation:wiggle .8s infinite alternate}@keyframes wiggle{to{transform:rotate(-7deg) translateY(-4px)}}
+#couple{display:none}.open #couple{display:block;animation:appear .6s ease-out}.open #train,.open #track{display:none}@keyframes appear{from{transform:translateY(80px);opacity:0}}.open figure{max-width:460px;margin-top:12px}.open h1{font-size:clamp(31px,6vw,42px)}.open #text{font-family:Georgia,serif;font-size:19px;line-height:1.45}.open p{color:#fff3dd}.heart{animation:beat 1.3s infinite;transform-origin:center;transform-box:fill-box}@keyframes beat{50%{transform:scale(1.16)}}.hug #ginger{transform:translateX(19px)}.hug #cream{transform:translateX(-19px)}#ginger,#cream{transition:transform .6s ease}.burst{position:absolute;pointer-events:none;animation:burst 1.7s ease-out forwards;left:50%;top:54%;color:#ffce85;font-size:23px}@keyframes burst{to{transform:translate(var(--x),var(--y)) rotate(var(--angle));opacity:0}}
+@media(max-width:480px){main{padding:18px 14px}figure{margin-top:20px;border-radius:19px}p{font-size:16px}.open p{font-size:18px}#track{font-size:13px}header{font-size:11px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.flake,.puff,.burst{display:none}}
+</style></head>
+<body><main>
+<header>Новогодняя почта</header>
+<figure>
+<svg viewBox="0 0 640 392" role="img" aria-label="Рыжий кот везёт подарок на красном паровозике сквозь заснеженный лес">
+<defs>
+<linearGradient id="sky" x2="0" y2="1"><stop stop-color="#172952"/><stop offset=".65" stop-color="#526d99"/><stop offset="1" stop-color="#fac2ae"/></linearGradient>
+<radialGradient id="glow"><stop stop-color="#ffdc8c" stop-opacity=".6"/><stop offset="1" stop-color="#ffdc8c" stop-opacity="0"/></radialGradient>
+<path id="star" d="M0-10Q1-1 7 0Q1 1 0 10Q-1 1-7 0Q-1-1 0-10" fill="#ffe4aa"/>
+<path id="love" d="M0 16C-38-8-10-25 0-10C11-25 38-8 0 16" fill="#ff8b89"/>
+<g id="tree"><path d="M-5 0v-30H5V0" fill="#364663"/><path d="M0-121L-25-72H-15L-39-40H-24L-48-10Q0 3 48-10L24-40H39L15-72H25Z" fill="#174553"/><path d="M0-121L-25-72Q-9-70 0-83Q8-71 25-72ZM-15-72L-39-40Q-15-39-7-60L0-56L8-61Q19-40 39-40L14-73Q-4-63-15-72M-26-39L-48-10Q-30-10-19-27Q8-14 27-30L48-10L25-40Q1-27-26-39" fill="#cfe5f5"/></g>
+<g id="house"><path d="M-48 0V-62L0-103L48-62V0Z" fill="#945461"/><path d="M-57-59L0-109L57-59" stroke="#edf6ff" stroke-width="15" stroke-linecap="round" stroke-linejoin="round" fill="none"/><g fill="#ffd28a"><path d="M-32-53h22v26h-22zM11-53h22v26H11z"/><circle cy="-73" r="8"/></g><path d="M-21-53v26m43-26v26M-32-40h65" stroke="#935865" stroke-width="3"/></g>
+<g id="city"><use href="#house" x="48" y="286"/><use href="#house" transform="translate(530 281) scale(1.25)"/><use href="#house" x="624" y="294"/></g>
+<g id="ridge"><path d="M0 189Q100 110 192 155T395 160T640 189V330H0Z" fill="#8eaacd"/><path d="M0 197Q108 126 222 173T430 170T640 197V330H0Z" fill="#bdd5e9"/></g>
+<g id="woods"><use href="#tree" x="55" y="307"/><use href="#tree" transform="translate(150 300) scale(1.5)"/><use href="#tree" x="254" y="297"/><use href="#tree" transform="translate(397 305) scale(1.37)"/><use href="#tree" x="478" y="298"/><use href="#tree" transform="translate(600 314) scale(1.06)"/></g>
+<g id="wheel"><circle r="30" fill="#14253d" stroke="#e6a650" stroke-width="5"/><path d="M-24 0H24M0-24V24M-17-17L17 17M-17 17L17-17" stroke="#ce6555" stroke-width="6"/><circle r="9" fill="#ffdda0"/></g>
+<g id="cat"><path d="M-55-6L-52-54Q-50-61-23-34Q0-41 22-34Q54-62 54-52L55-6C70 62-70 62-55-6" fill="currentColor"/><path d="M-47-42L-31-28L-47-20M46-42L31-28L47-20" fill="#ed9592"/><ellipse cy="21" rx="33" ry="20" fill="#fff1d9"/><g class="blink" fill="#3c2935"><ellipse cx="-23" cy="0" rx="4.3" ry="6"/><ellipse cx="23" cy="0" rx="4.3" ry="6"/></g><path d="M-5 9Q0 6 5 9L0 14Z" fill="#894342"/><path d="M-11 15Q-5 22 0 14Q5 22 11 15M-42 9l-25-4m25 11-24 5M42 9l25-4m-25 11 24 5" fill="none" stroke="#573339" stroke-width="2.6" stroke-linecap="round"/><g fill="#fa9a91"><ellipse cx="-31" cy="13" rx="9" ry="5"/><ellipse cx="31" cy="13" rx="9" ry="5"/></g></g>
+</defs>
+<rect width="640" height="392" fill="url(#sky)"/>
+<circle cx="506" cy="74" r="83" fill="url(#glow)"/><circle cx="506" cy="74" r="35" fill="#fff0bd"/>
+<g id="stars"></g>
+<g class="mountains"><use href="#ridge"/><use href="#ridge" x="640"/></g>
+<g id="town"><use href="#city"/><use href="#city" x="1280"/></g>
+<g class="treeLine"><use href="#woods"/><use href="#woods" x="640"/></g>
+<path d="M0 289Q86 271 209 293T440 291T640 284V392H0Z" fill="#eaf4fb"/>
+<path d="M0 355H640" stroke="#7b90ad" stroke-width="12"/><path class="ties" d="M0 363H1280" stroke="#496179" stroke-width="8" stroke-dasharray="25 15"/>
+<g id="train">
+<g fill="#fff7eb"><circle class="puff" cx="438" cy="167" r="11"/><circle class="puff p2" cx="438" cy="167" r="11"/><circle class="puff p3" cx="438" cy="167" r="11"/></g>
+<path d="M107 304H485" stroke="#182941" stroke-width="15"/>
+<g id="gift"><rect x="122" y="220" width="105" height="72" rx="7" fill="#ef7c79"/><rect x="115" y="211" width="119" height="21" rx="5" fill="#ffa39a"/><path d="M175 212V285M174 209C116 202 149 161 175 209C201 161 235 202 174 209" fill="none" stroke="#ffda86" stroke-width="12" stroke-linecap="round"/></g>
+<rect x="92" y="266" width="162" height="47" rx="8" fill="#21706a"/><path d="M92 271H254" stroke="#94d5b9" stroke-width="9"/><use href="#love" x="173" y="293"/>
+<rect x="273" y="137" width="123" height="153" rx="10" fill="#9e3040"/><rect x="285" y="151" width="98" height="101" rx="12" fill="#49263b"/>
+<use href="#cat" transform="translate(333 218) scale(.83)" color="#f4aa62"/>
+<path d="M319 188l6 14 4-15m6 0 4 15 6-14" fill="#c76c3b"/>
+<rect x="260" y="126" width="148" height="22" rx="10" fill="#d9524e"/><path d="M265 129Q297 119 332 125T403 129" fill="none" stroke="#fff9ee" stroke-width="12" stroke-linecap="round"/>
+<path d="M420 241V201L411 179H464L455 201V241" fill="#20354b"/><path d="M414 188H461" stroke="#f3b557" stroke-width="8"/>
+<rect x="367" y="225" width="123" height="72" rx="21" fill="#d74742"/><path d="M394 226v68M458 226v68" stroke="#ffbd61" stroke-width="10"/>
+<rect x="267" y="249" width="104" height="61" fill="#c83b42"/><text x="319" y="283" fill="#fff1bc" text-anchor="middle" font-family="Georgia" font-size="24">2027</text>
+<path d="M267 303H493L517 326H482" stroke="#752638" stroke-width="14" fill="none"/>
+<circle cx="488" cy="256" r="50" fill="url(#glow)"/><circle cx="488" cy="256" r="14" fill="#fff1ab" stroke="#ab5f38" stroke-width="4"/>
+<use class="wheel" href="#wheel" x="134" y="319"/><use class="wheel" href="#wheel" x="217" y="319"/><use class="wheel" href="#wheel" x="313" y="319"/><use class="wheel" href="#wheel" x="390" y="319"/><use class="wheel" href="#wheel" x="465" y="319"/>
+</g>
+<g id="couple">
+<ellipse cx="320" cy="340" rx="179" ry="22" fill="#afc7e2"/>
+<g id="ginger"><ellipse cx="252" cy="275" rx="82" ry="74" fill="#e99a57"/><use href="#cat" transform="translate(249 184) rotate(10) scale(1.35)" color="#f4aa62"/><path d="M189 225q59 32 119 11" stroke="#b53b44" stroke-width="23" fill="none" stroke-linecap="round"/></g>
+<g id="cream"><ellipse cx="388" cy="275" rx="82" ry="74" fill="#f2dec1"/><use href="#cat" transform="translate(391 184) rotate(-10) scale(1.35)" color="#fff0d6"/><path d="M332 235q67 23 119-13" stroke="#398b81" stroke-width="23" fill="none" stroke-linecap="round"/></g>
+<g stroke-width="35" stroke-linecap="round" fill="none"><path d="M225 268Q282 303 359 276" stroke="#ffba72"/><path d="M414 269Q351 315 287 302" stroke="#fff2da"/></g>
+<g transform="translate(320 84) scale(1.65)"><use class="heart" href="#love"/></g>
+</g>
+<g id="snow" pointer-events="none"></g></svg></figure>
+<div id="track"><span>Мой город</span><div><i id="bar"></i></div><span>Твой город</span></div>
+<div aria-live="polite"><h1>Тебе тут посылка</h1><div id="text"><p>Я бы сам сел в этот поезд. Но пока отправил к тебе самого надёжного кота. Он везёт кое-что очень тёплое.</p></div></div>
+<div id="buttons"><button id="go">Отправить поезд ♡</button></div>
+</main><script>
+const q=s=>document.querySelector(s),main=q('main'),reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function svgItem(parent,type,attrs){const el=document.createElementNS('http://www.w3.org/2000/svg',type);for(const [k,v] of Object.entries(attrs))el.setAttribute(k,v);q(parent).append(el);return el}
+for(let i=0;i<32;i++){
+ const x=Math.random()*640,y=Math.random()*140;
+ if(i%5===0)svgItem('#stars','use',{href:'#star',x,y,class:'twinkle'});else svgItem('#stars','circle',{cx:x,cy:y,r:1+Math.random(),fill:'#fff6db'})
+}
+if(!reduced)for(let i=0;i<68;i++){
+ const el=svgItem('#snow','circle',{cx:Math.random()*670,cy:0,r:1+Math.random()*2.2,opacity:.35+Math.random()*.55,fill:'#fff',class:'flake'});
+ el.style.animationDuration=5+Math.random()*9+'s';el.style.animationDelay=-Math.random()*15+'s'
+}
+let timers=[];
+function view(state,title,html,options){
+ timers.forEach(clearTimeout);timers=[];main.className=state;
+ q('h1').textContent=title;q('#text').innerHTML=html;
+ const box=q('#buttons');box.replaceChildren();
+ for(const [name,fn] of options){const b=document.createElement('button');b.textContent=name;b.onclick=fn;box.append(b)}
+}
+function ride(){
+ view('ride','Поезд тронулся!','<p>Машинист на месте. Хвост в порядке. Скучаю по тебе ужасно сильно.</p>',[['Сразу к посылке',arrive]]);
+ if(reduced){arrive();return}
+ timers.push(setTimeout(()=>q('#text').innerHTML='<p>Кот немного помял подарок лапками. Говорит, так будет мягче.</p>',3300),setTimeout(arrive,7000))
+}
+function arrive(){view('arrived','Станция «Любимая»','<p>Проверил адрес трижды. Это точно тебе. Осторожно, содержимое может не захотеть тебя отпускать.</p>',[['Развязать бантик',openGift]])}
+function burst(){
+ if(reduced)return;
+ for(let i=0;i<24;i++){
+ const el=document.createElement('span'),a=i*Math.PI/12,r=70+Math.random()*120;
+ el.className='burst';el.setAttribute('aria-hidden','true');el.textContent=['♥','✦','❄'][i%3];
+ el.style.color=['#ff9199','#ffda7c','#fff'][i%3];el.style.setProperty('--x',Math.cos(a)*r+'px');el.style.setProperty('--y',Math.sin(a)*r+'px');el.style.setProperty('--angle',i*19+'deg');
+ q('figure').append(el);setTimeout(()=>el.remove(),1800)
+ }
+}
+function openGift(){
+ view('arrived open','Моя хорошая,','<p>Знаешь, чего мне сейчас хочется? Чтобы ты уткнулась носом мне в плечо и спросила, почему я так долго тебя обнимаю.</p><p>А я бы сказал, что это за все дни, когда мы были в разных городах.</p><p>С Новым годом, любимая. В 2027-м хочу побольше обычных вечеров рядом с тобой. Люблю тебя ♡</p>',[['Обнять покрепче',hug],['Вернуть поезд на станцию',reset]]);
+ q('svg').setAttribute('aria-label','Рыжий и белый котики обнимаются под снегом');burst();window.scrollTo(0,0)
+}
+let hugs=0;
+function hug(){
+ const words=['Ещё чуть-чуть…','Всё, теперь не отпущу ♡','Ладно, ещё пять минуточек','Как же я по тебе скучаю'];
+ view('arrived open hug',words[hugs++%words.length],'<p>Закрой глаза на секундочку. Я целую тебя в макушку и тихонько говорю, как сильно тебя люблю.</p>',[['Ещё разок ♡',hug],['Перечитать записку',openGift],['Снова в путь',reset]]);
+ burst();window.scrollTo(0,0)
+}
+function reset(){location.reload()}
+q('#go').onclick=ride;
+</script></body></html>
